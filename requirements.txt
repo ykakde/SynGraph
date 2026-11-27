@@ -1,0 +1,17 @@
+# CPU parts (parsing, encoder experiments, evaluation, figures).
+# The GPU pipeline pins its own versions in colab/SynGraph_Colab.ipynb.
+torch>=2.2
+numpy
+scipy
+scikit-learn
+matplotlib
+pillow
+spacy>=3.7            # then: python -m spacy download en_core_web_sm
+open_clip_torch        # CLIP byte-pair tokenizer for token alignment
+ftfy
+# for the dry run of the GPU pipeline on CPU and for colab/colab_run.py
+diffusers==0.43.0
+peft==0.22.0
+transformers==5.24.1
+accelerate
+torch-fidelity==0.4.0

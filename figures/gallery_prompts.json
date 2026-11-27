@@ -1,0 +1,31 @@
+{
+ "pick": [
+  4,
+  10,
+  20,
+  22,
+  25
+ ],
+ "prompts": [
+  [
+   "this bird has a long dark orange bill with a black tip, and a white breast.",
+   "this bird has a long dark white bill with a black tip, and a orange breast."
+  ],
+  [
+   "this bird has a black breast and belly with a red crown.",
+   "this bird has a red breast and belly with a black crown."
+  ],
+  [
+   "this colorful bird sports a bright red breast patch and white wing bars.",
+   "this colorful bird sports a bright white breast patch and red wing bars."
+  ],
+  [
+   "a small fluffy bird with a long black beak and short thighs, blue head and tailbars with a white breast.",
+   "a small fluffy bird with a long white beak and short thighs, blue head and tailbars with a black breast."
+  ],
+  [
+   "this bird has a black crown with a white throat and orange feet.",
+   "this bird has a white crown with a black throat and orange feet."
+  ]
+ ]
+}
