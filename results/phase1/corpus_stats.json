@@ -1,0 +1,238 @@
+{
+ "n_captions": 117880,
+ "mean_words": 15.228724126230064,
+ "mean_nodes": 12.936605022056328,
+ "mean_dep_edges": 11.921691550729555,
+ "mean_nouns": 4.354182219205972,
+ "mean_binding_pairs": 4.006353919239905,
+ "pct_with_pairs": 99.60298608754665,
+ "pct_over_77_clip_tokens": 0.004241601628775025,
+ "pct_nodes_unaligned_to_clip": 0.0,
+ "pct_binding_sensitive": 84.59959280624363,
+ "dep_relation_pct": {
+  "amod": 26.34,
+  "conj": 15.07,
+  "other": 14.6,
+  "prep": 9.12,
+  "pobj": 8.91,
+  "nsubj": 8.73,
+  "dobj": 6.2,
+  "acomp": 3.93,
+  "advmod": 2.73,
+  "compound": 2.64,
+  "acl": 1.73
+ },
+ "top_heads": [
+  [
+   "bird",
+   103826
+  ],
+  [
+   "beak",
+   56951
+  ],
+  [
+   "bill",
+   45160
+  ],
+  [
+   "belly",
+   28586
+  ],
+  [
+   "wing",
+   25312
+  ],
+  [
+   "crown",
+   20055
+  ],
+  [
+   "feather",
+   18675
+  ],
+  [
+   "head",
+   16865
+  ],
+  [
+   "breast",
+   14467
+  ],
+  [
+   "body",
+   10779
+  ],
+  [
+   "eye",
+   8327
+  ],
+  [
+   "throat",
+   8088
+  ],
+  [
+   "patch",
+   7076
+  ],
+  [
+   "ring",
+   5903
+  ],
+  [
+   "foot",
+   5723
+  ],
+  [
+   "tail",
+   4663
+  ],
+  [
+   "wingbar",
+   4661
+  ],
+  [
+   "stripe",
+   4423
+  ],
+  [
+   "neck",
+   4018
+  ],
+  [
+   "color",
+   3819
+  ]
+ ],
+ "top_modifiers": [
+  [
+   "black",
+   68212
+  ],
+  [
+   "white",
+   58137
+  ],
+  [
+   "brown",
+   34286
+  ],
+  [
+   "small",
+   32698
+  ],
+  [
+   "yellow",
+   27680
+  ],
+  [
+   "long",
+   20567
+  ],
+  [
+   "grey",
+   14618
+  ],
+  [
+   "short",
+   14291
+  ],
+  [
+   "red",
+   12159
+  ],
+  [
+   "gray",
+   11776
+  ],
+  [
+   "orange",
+   11503
+  ],
+  [
+   "large",
+   9078
+  ],
+  [
+   "blue",
+   8249
+  ],
+  [
+   "pointy",
+   7382
+  ],
+  [
+   "dark",
+   6884
+  ],
+  [
+   "light",
+   5857
+  ],
+  [
+   "bright",
+   5490
+  ],
+  [
+   "pointed",
+   5425
+  ],
+  [
+   "green",
+   5373
+  ],
+  [
+   "medium",
+   5059
+  ]
+ ],
+ "binding_validation": [
+  {
+   "method": "dependency graph (ours)",
+   "pairs_checked": 108005,
+   "agree_pct": 64.07
+  },
+  {
+   "method": "nearest following noun",
+   "pairs_checked": 224576,
+   "agree_pct": 48.54
+  },
+  {
+   "method": "nearest noun (either side)",
+   "pairs_checked": 256572,
+   "agree_pct": 45.89
+  },
+  {
+   "method": "bag-of-words (all colour x part)",
+   "pairs_checked": 559479,
+   "agree_pct": 37.72
+  },
+  {
+   "method": "random part in caption",
+   "pairs_checked": 106998,
+   "agree_pct": 45.12
+  }
+ ],
+ "binding_validation_sensitive_subset": [
+  {
+   "method": "dependency graph (ours)",
+   "pairs_checked": 98542,
+   "agree_pct": 64.03
+  },
+  {
+   "method": "nearest following noun",
+   "pairs_checked": 201335,
+   "agree_pct": 48.88
+  },
+  {
+   "method": "nearest noun (either side)",
+   "pairs_checked": 227446,
+   "agree_pct": 44.36
+  },
+  {
+   "method": "bag-of-words (all colour x part)",
+   "pairs_checked": 508210,
+   "agree_pct": 36.78
+  }
+ ]
+}

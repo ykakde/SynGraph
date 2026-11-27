@@ -1,0 +1,4 @@
+07:23:44 === stage time syngraph device=cuda dry=False
+07:40:42 === stage time syngraph device=cuda dry=False
+07:42:30 === stage time syngraph device=cuda dry=False
+07:43:03 measured 0.95s/step (variant syngraph) -> step budget 1500

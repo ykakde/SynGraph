@@ -1,0 +1,13 @@
+{
+ "model": "bow",
+ "seed": 0,
+ "params": 639288,
+ "train_sec": 38.593034744262695,
+ "mAP_all": 24.846528997858158,
+ "mAP_colour": 24.20350000144428,
+ "mAP_colour_sensitive": 24.17248937376247,
+ "swap_acc_original": 91.9704173269942,
+ "swap_acc_swapped": 8.188061278394084,
+ "swap_acc_mean": 50.079239302694134,
+ "swap_both_correct": 0.21130480718436345
+}

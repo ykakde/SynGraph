@@ -1,0 +1,20 @@
+08:43:53 === stage generate lora device=cuda dry=False
+08:44:24 lora: 0 done, 1400 to generate
+08:44:33 lora: 8/1400 images, 1.10s/img
+08:48:15 lora: 208/1400 images, 1.11s/img
+08:52:06 lora: 408/1400 images, 1.13s/img
+10:30:57 === stage generate lora device=cpu dry=False
+10:34:40 === stage generate lora device=cpu dry=False
+11:12:27 === stage generate lora device=cuda dry=False
+11:13:10 lora: 528 done, 872 to generate
+11:13:19 lora: 8/872 images, 1.14s/img
+11:17:01 lora: 208/872 images, 1.11s/img
+11:20:44 lora: 408/872 images, 1.11s/img
+11:24:27 lora: 608/872 images, 1.11s/img
+11:28:10 lora: 808/872 images, 1.11s/img
+16:16:13 === stage generate lora device=cuda dry=False
+16:16:51 lora: 1400 done, 800 to generate
+16:17:01 lora: 8/800 images, 1.16s/img
+16:20:44 lora: 208/800 images, 1.12s/img
+16:24:27 lora: 408/800 images, 1.12s/img
+16:28:11 lora: 608/800 images, 1.12s/img

@@ -1,0 +1,80 @@
+{
+ "results": {
+  "bilstm": {
+   "long_range_all_items": {
+    "both": 4.273639725303751,
+    "n": 9465
+   },
+   "long_range_parse_ok": {
+    "both": 4.1762939001848425,
+    "n": 8656
+   },
+   "long_range_parse_failed": {
+    "both": 5.3152039555006185,
+    "n": 809
+   },
+   "prenominal_all_items": {
+    "both": 21.89646064447966,
+    "n": 1893
+   }
+  },
+  "gat_chain": {
+   "long_range_all_items": {
+    "both": 6.1067089276281035,
+    "n": 9465
+   },
+   "long_range_parse_ok": {
+    "both": 6.3077634011090575,
+    "n": 8656
+   },
+   "long_range_parse_failed": {
+    "both": 3.9555006180469716,
+    "n": 809
+   },
+   "prenominal_all_items": {
+    "both": 36.02746962493397,
+    "n": 1893
+   }
+  },
+  "gat_dep": {
+   "long_range_all_items": {
+    "both": 23.76122556788167,
+    "n": 9465
+   },
+   "long_range_parse_ok": {
+    "both": 24.936460258780038,
+    "n": 8656
+   },
+   "long_range_parse_failed": {
+    "both": 11.186650185414091,
+    "n": 809
+   },
+   "prenominal_all_items": {
+    "both": 36.080295826730065,
+    "n": 1893
+   }
+  }
+ },
+ "mcnemar": {
+  "gat_dep_vs_bilstm_long_range_all_items": {
+   "dep_only": 3897,
+   "other_only": 208,
+   "p": 0.0
+  },
+  "gat_dep_vs_bilstm_long_range_parse_failed": {
+   "dep_only": 157,
+   "other_only": 62,
+   "p": 5.4458079688997404e-11
+  },
+  "gat_dep_vs_gat_chain_long_range_all_items": {
+   "dep_only": 3647,
+   "other_only": 305,
+   "p": 0.0
+  },
+  "gat_dep_vs_gat_chain_long_range_parse_failed": {
+   "dep_only": 167,
+   "other_only": 50,
+   "p": 3.1997281747369246e-16
+  }
+ }
+}

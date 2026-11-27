@@ -1,0 +1,30 @@
+{
+ "lora": {
+  "mse_first10": 1.1326938271522522,
+  "mse_last10": 1.043038547039032,
+  "bind_first10": NaN,
+  "bind_last10": NaN,
+  "sec_per_step_cpu": 0.7579290270805359
+ },
+ "syngraph": {
+  "mse_first10": 1.1321377635002137,
+  "mse_last10": 0.9640106916427612,
+  "bind_first10": 0.49998863935470583,
+  "bind_last10": 0.49951507449150084,
+  "sec_per_step_cpu": 0.866274356842041
+ },
+ "abl_no_bind": {
+  "mse_first10": 1.1321377158164978,
+  "mse_last10": 0.9640259146690369,
+  "bind_first10": NaN,
+  "bind_last10": NaN,
+  "sec_per_step_cpu": 0.8628898898760478
+ },
+ "syngraph_v2": {
+  "mse_first10": 1.132137703895569,
+  "mse_last10": 0.9640333890914917,
+  "bind_first10": 0.5000471770763397,
+  "bind_last10": 0.4999906599521637,
+  "sec_per_step_cpu": 0.8865264097849528
+ }
+}

@@ -1,0 +1,22 @@
+08:41:05 === stage generate base device=cuda dry=False
+08:41:46 base: 0 done, 1400 to generate
+08:41:55 base: 8/1400 images, 1.05s/img
+10:04:16 === stage generate base device=cpu dry=False
+10:06:01 base: 112 done, 1288 to generate
+10:32:51 === stage generate base device=cpu dry=False
+10:33:15 base: 120 done, 1280 to generate
+10:46:09 === stage generate base device=cuda dry=False
+10:47:52 base: 0 done, 1400 to generate
+10:48:02 base: 8/1400 images, 1.17s/img
+10:51:26 base: 208/1400 images, 1.03s/img
+10:54:55 base: 408/1400 images, 1.04s/img
+10:58:23 base: 608/1400 images, 1.04s/img
+11:01:53 base: 808/1400 images, 1.04s/img
+11:05:21 base: 1008/1400 images, 1.04s/img
+11:08:50 base: 1208/1400 images, 1.04s/img
+16:31:56 === stage generate base device=cuda dry=False
+16:32:32 base: 1400 done, 800 to generate
+16:32:41 base: 8/800 images, 1.17s/img
+16:36:11 base: 208/800 images, 1.05s/img
+16:39:39 base: 408/800 images, 1.05s/img
+16:43:08 base: 608/800 images, 1.05s/img

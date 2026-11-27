@@ -1,0 +1,14 @@
+11:58:42 === stage features  device=cuda dry=False
+12:02:12 real features: (11788, 2048)
+12:02:48 features base: (1400, 2048)
+12:04:00 features lora: (1400, 2048)
+12:04:35 features syngraph: (1400, 2048)
+13:47:15 === stage features  device=cuda dry=False
+13:47:53 features abl_no_bind: (1400, 2048)
+16:46:43 === stage features  device=cuda dry=False
+16:47:42 features syngraph_v2: (2200, 2048)
+16:48:06 === stage features  device=cuda dry=False
+16:50:32 === stage features  device=cuda dry=False
+16:51:30 features abl_no_bind: (2200, 2048)
+16:52:25 features base: (2200, 2048)
+16:53:23 features lora: (2200, 2048)

@@ -1,0 +1,15 @@
+13:20:14 === stage generate abl_no_bind device=cuda dry=False
+13:20:53 abl_no_bind: 0 done, 1400 to generate
+13:21:02 abl_no_bind: 8/1400 images, 1.16s/img
+13:24:47 abl_no_bind: 208/1400 images, 1.12s/img
+13:28:31 abl_no_bind: 408/1400 images, 1.12s/img
+13:32:15 abl_no_bind: 608/1400 images, 1.12s/img
+13:35:59 abl_no_bind: 808/1400 images, 1.12s/img
+13:39:43 abl_no_bind: 1008/1400 images, 1.12s/img
+13:43:29 abl_no_bind: 1208/1400 images, 1.12s/img
+16:00:24 === stage generate abl_no_bind device=cuda dry=False
+16:01:02 abl_no_bind: 1400 done, 800 to generate
+16:01:11 abl_no_bind: 8/800 images, 1.19s/img
+16:04:56 abl_no_bind: 208/800 images, 1.13s/img
+16:08:41 abl_no_bind: 408/800 images, 1.13s/img
+16:12:27 abl_no_bind: 608/800 images, 1.13s/img

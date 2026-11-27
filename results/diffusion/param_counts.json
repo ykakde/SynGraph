@@ -1,0 +1,13 @@
+{
+ "unet_frozen": 859520964,
+ "lora": 1594368,
+ "gates": 16,
+ "adapter_total": 2361345,
+ "graph_encoder": 1571841,
+ "adapter_proj": 789504,
+ "trainable_syngraph": 3955729,
+ "trainable_lora_baseline": 1594368,
+ "cross_attn_layers": 16,
+ "trainable_in_unet_check": 1594384,
+ "pct_trainable": 0.45811647634130176
+}

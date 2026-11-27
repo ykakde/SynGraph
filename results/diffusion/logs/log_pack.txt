@@ -1,0 +1,2 @@
+12:04:55 === stage pack  device=cuda dry=False
+12:06:26 packed /content/drive/MyDrive/syngraph/run/syngraph_results_upload.zip (168.7 MB)

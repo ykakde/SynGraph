@@ -1,0 +1,13 @@
+{
+ "model": "bilstm",
+ "seed": 0,
+ "params": 1430073,
+ "train_sec": 961.5929975509644,
+ "mAP_all": 26.67187550817439,
+ "mAP_colour": 26.5368536208744,
+ "mAP_colour_sensitive": 26.615402682588268,
+ "swap_acc_original": 94.13629160063391,
+ "swap_acc_swapped": 20.126782884310618,
+ "swap_acc_mean": 57.13153724247226,
+ "swap_both_correct": 14.368726888536715
+}

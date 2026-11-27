@@ -1,0 +1,13 @@
+{
+ "model": "gat_chain",
+ "seed": 0,
+ "params": 1717817,
+ "train_sec": 562.3742401599884,
+ "mAP_all": 28.05761068508032,
+ "mAP_colour": 27.84542049982564,
+ "mAP_colour_sensitive": 27.970960025203954,
+ "swap_acc_original": 96.72477548864236,
+ "swap_acc_swapped": 22.71526677231907,
+ "swap_acc_mean": 59.72002113048072,
+ "swap_both_correct": 19.54569466455362
+}

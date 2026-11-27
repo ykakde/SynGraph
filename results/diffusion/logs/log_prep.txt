@@ -1,0 +1,7 @@
+07:08:53 === stage prep  device=cuda dry=False
+07:11:13 tokenizer alignment with parser indices: 99.95% of 2000 captions
+07:11:17 encoded 0/5994 images (4s)
+07:14:15 encoded 1600/5994 images (182s)
+07:17:23 encoded 3200/5994 images (370s)
+07:20:31 encoded 4800/5994 images (558s)
+07:22:53 saved 5994 latents in 700s

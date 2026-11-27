@@ -1,0 +1,11 @@
+10:31:50 === stage generate syngraph device=cpu dry=False
+10:35:12 === stage generate syngraph device=cpu dry=False
+11:29:35 === stage generate syngraph device=cuda dry=False
+11:30:14 syngraph: 0 done, 1400 to generate
+11:30:23 syngraph: 8/1400 images, 1.19s/img
+11:34:05 syngraph: 208/1400 images, 1.11s/img
+11:37:47 syngraph: 408/1400 images, 1.11s/img
+11:41:29 syngraph: 608/1400 images, 1.11s/img
+11:45:11 syngraph: 808/1400 images, 1.11s/img
+11:48:54 syngraph: 1008/1400 images, 1.11s/img
+11:52:37 syngraph: 1208/1400 images, 1.11s/img
