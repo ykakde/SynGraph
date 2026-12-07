@@ -32,6 +32,11 @@ SynGraph parses each prompt into a typed dependency graph, encodes it with a rel
 
 Try SynGraph-II in the browser: open the notebook in Colab, choose a **T4 GPU** and run all cells. It downloads the trained weights from the Release and prints a public `gradio.live` link. The interface generates images from your own caption or a CUB caption, shows the syntax graph the model receives, compares SD 1.5, LoRA and SynGraph-II with the same seed, and runs a live colour-swap test. Details in [`app/README.md`](app/README.md).
 
+### Demo video
+
+A narrated walkthrough (9 min) of the interface: generating images, the syntax graph, comparing models and the colour-swap test.
+
+[![SynGraph-II demo video](https://img.youtube.com/vi/_hhOn1tkLbs/maxresdefault.jpg)](https://youtu.be/_hhOn1tkLbs)
 ## Repository structure
 
 ```
