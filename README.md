@@ -36,7 +36,8 @@ Try SynGraph-II in the browser: open the notebook in Colab, choose a **T4 GPU** 
 
 A narrated walkthrough (9 min) of the interface: generating images, the syntax graph, comparing models and the colour-swap test.
 
-[![SynGraph-II demo video](https://img.youtube.com/vi/_hhOn1tkLbs/maxresdefault.jpg)](https://youtu.be/_hhOn1tkLbs)
+[![SynGraph-II demo video](https://img.youtube.com/vi/_hhOn1tkLbs/hqdefault.jpg)](https://youtu.be/_hhOn1tkLbs)
+
 ## Repository structure
 
 ```
