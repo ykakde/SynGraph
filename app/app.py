@@ -177,22 +177,58 @@ def save_for_download(items, tag):
     return z
 
 
+def graph_picture(doc, g):
+    """Dependency arcs drawn with matplotlib (shown as an image, works in every Gradio version).
+    Orange arcs: (modifier, noun) binding pairs used by SynGraph."""
+    import io
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    toks = [t for t in doc if t.pos_ not in ("PUNCT", "SPACE")]
+    pos = {t.i: k for k, t in enumerate(toks)}
+    kept = [t for t in doc if t.pos_ not in ("PUNCT", "DET", "SPACE", "SYM")]
+    pair_ids = {(kept[m].i, kept[h].i) for m, h in g["pairs"]}
+    arcs = [(pos[t.head.i], pos[t.i], t.dep_, (t.i, t.head.i) in pair_ids)
+            for t in toks if t.head.i != t.i and t.head.i in pos]
+    n, base = len(toks), 0.45
+    hmax = max([0.35 + 0.3 * abs(x2 - x1) for x1, x2, _, _ in arcs] + [0.6])
+    fig, ax = plt.subplots(figsize=(max(6, 1.05 * n), 1.3 + 0.75 * hmax), dpi=130)
+    for x1, x2, dep, hot in sorted(arcs, key=lambda a: -abs(a[1] - a[0])):
+        H = 0.35 + 0.3 * abs(x2 - x1)
+        col, lw = ("#D9822B", 2.4) if hot else ("#7A8594", 1.2)
+        u = np.linspace(0, 1, 60)
+        xs, ys = x1 + (x2 - x1) * u, base + H * np.sin(np.pi * u)
+        ax.plot(xs, ys, color=col, lw=lw, solid_capstyle="round")
+        ax.annotate("", xy=(xs[-1], ys[-1]), xytext=(xs[-4], ys[-4]),
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=lw, mutation_scale=12))
+        ax.text((x1 + x2) / 2, base + H, dep, ha="center", va="center", fontsize=9, color=col,
+                fontweight="bold" if hot else "normal", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+    for t in toks:
+        k = pos[t.i]
+        ax.text(k, 0.3, t.text, ha="center", va="top", fontsize=12, color="#111111")
+        ax.text(k, -0.08, t.pos_, ha="center", va="top", fontsize=8.5, color="#8A93A8")
+    ax.set_xlim(-0.7, n - 0.3); ax.set_ylim(-0.35, base + hmax + 0.25); ax.axis("off")
+    fig.tight_layout(pad=0.3)
+    buf = io.BytesIO(); fig.savefig(buf, format="png", facecolor="white"); plt.close(fig)
+    return Image.open(io.BytesIO(buf.getvalue())).convert("RGB")
+
+
 def graph_html(demo, text):
-    from spacy import displacy
     t, doc, g = demo.graph(text)
-    svg = displacy.render(doc, style="dep", page=False, options={"compact": True, "distance": 95, "bg": "#ffffff"})
     w = g["words"]
     pairs = ", ".join(f"<b>{html.escape(w[m])}</b> &rarr; <b>{html.escape(w[h])}</b>" for m, h in g["pairs"]) or "none found"
     nouns = [w[i] for i in g["nouns"]][:8]
     toks = ["global"] + nouns
-    rel = [EDGE_TYPES[e] for e in g["edge_type"] if e < len(EDGE_TYPES)]
-    return (f"<div style='overflow-x:auto;border:1px solid #ddd;border-radius:8px;padding:6px;background:#fff'>{svg}</div>"
-            f"<p><b>Graph:</b> {len(w)} nodes, {len(rel)} typed dependency edges (11 relation types, both directions + self-loop = 23).</p>"
+    rel = [e for e in g["edge_type"] if e < len(EDGE_TYPES)]
+    info = (f"<p><b>Graph:</b> {len(w)} nodes, {len(rel)} typed dependency edges (11 relation types, both directions + self-loop = 23). "
+            f"Orange arcs in the picture are the binding pairs.</p>"
             f"<p><b>Binding pairs (modifier &rarr; noun):</b> {pairs}</p>"
             f"<p><b>Syntax tokens sent to SynGraph-II ({len(toks)}):</b> {', '.join(html.escape(x) for x in toks)} "
             f"&mdash; each projected to 768 numbers.</p>"
-            f"<p style='color:#666'>Average gate opening of the loaded SynGraph-II: {demo.gate_mean:.2f}. "
+            f"<p style='opacity:0.7'>Average gate opening of the loaded SynGraph-II: {demo.gate_mean:.2f}. "
             f"Parser errors pass into the tokens (e.g. a noun tagged as a verb is not a token).</p>")
+    return graph_picture(doc, g), info
 
 
 # ------------------------------------------------------------------ interface
@@ -208,27 +244,27 @@ def build_ui(demo):
         s = int(seed) if seed is not None else 0
         return [s + k for k in range(int(n))]
 
-    def do_generate(text, seed, n, guidance):
+    def do_generate(text, seed, n):
         text = need(text); t0 = time.time()
         ss = seeds_from(seed, n)
-        ims = demo.images(text, "syngraph_v2", ss, guidance)
+        ims = demo.images(text, "syngraph_v2", ss)
         items = [(im, f"SynGraph-II, seed {s}") for im, s in zip(ims, ss)]
         return items, f"Generated {len(ims)} image(s) with SynGraph-II in {time.time() - t0:.1f} s.", save_for_download(items, "generate")
 
-    def do_compare(text, seed, guidance):
+    def do_compare(text, seed):
         text = need(text); t0 = time.time(); s = int(seed or 0)
         items = []
         for v in ("base", "lora", "syngraph_v2"):
-            items.append((demo.images(text, v, [s], guidance)[0], f"{MODEL_NAMES[v]}, seed {s}"))
+            items.append((demo.images(text, v, [s])[0], f"{MODEL_NAMES[v]}, seed {s}"))
         return items, f"Same caption and seed for all three models ({time.time() - t0:.1f} s).", save_for_download(items, "compare")
 
-    def do_swap(text, seed, guidance):
+    def do_swap(text, seed):
         text = need(text); sw = swap_colours(text)
         if sw is None:
             raise gr.Error("The swap test needs two different colour words in the caption (e.g. 'black breast ... red crown').")
         t0 = time.time(); s = int(seed or 0)
-        a = demo.images(text, "syngraph_v2", [s], guidance)[0]
-        b = demo.images(sw, "syngraph_v2", [s], guidance)[0]
+        a = demo.images(text, "syngraph_v2", [s])[0]
+        b = demo.images(sw, "syngraph_v2", [s])[0]
         items = [(a, "Original: " + text), (b, "Swapped: " + sw)]
         msg = (f"Swapped caption: \"{sw}\" ({time.time() - t0:.1f} s). Same seed for both. "
                "If the colours move with the words, the binding is followed; the paper reports that this "
@@ -242,7 +278,7 @@ def build_ui(demo):
         return random.choice(demo.cub_captions)
 
     def do_clear():
-        return "", [], "", "", None
+        return "", [], "", None, "", None
 
     intro = ("# SynGraph-II: dependency-graph syntax in Stable Diffusion\n"
              "Type a bird description or pick one, then press a button. "
@@ -257,32 +293,34 @@ def build_ui(demo):
     with gr.Blocks(title="SynGraph-II demo") as ui:
         gr.Markdown(intro)
         with gr.Row():
-            with gr.Column(scale=3):
+            with gr.Column(scale=5):
                 text = gr.Textbox(label="Caption", lines=3, placeholder="e.g. this bird has a black breast and belly with a red crown.")
                 gr.Examples(EXAMPLES, inputs=text, label="Example captions (CUB-200-2011 test set)")
                 with gr.Row():
-                    b_rand = gr.Button("Random CUB caption")
-                    b_clear = gr.Button("Clear")
-            with gr.Column(scale=2):
-                seed = gr.Number(label="Seed (same seed = same image)", value=0, precision=0)
-                n = gr.Slider(1, 4, value=1, step=1, label="Images (Generate only)")
-                guidance = gr.Slider(1.0, 3.0, value=1.5, step=0.1, label="Guidance scale (paper: 1.5)")
-        with gr.Row():
-            b_gen = gr.Button("Generate", variant="primary")
-            b_graph = gr.Button("Show syntax graph")
-            b_cmp = gr.Button("Compare models")
-            b_swap = gr.Button("Swap colours")
-            b_dl = gr.DownloadButton("Download", value=None)
-        info = gr.Markdown()
-        gallery = gr.Gallery(label="Images", columns=3, height=420, object_fit="contain")
+                    b_rand = gr.Button("Random CUB caption", size="sm")
+                    b_clear = gr.Button("Clear", size="sm")
+                with gr.Row():
+                    seed = gr.Number(label="Seed (same seed = same image)", value=0, precision=0)
+                    n = gr.Slider(1, 4, value=1, step=1, label="Images (Generate only)")
+                with gr.Row():
+                    b_gen = gr.Button("Generate", variant="primary")
+                    b_graph = gr.Button("Show syntax graph")
+                with gr.Row():
+                    b_cmp = gr.Button("Compare models")
+                    b_swap = gr.Button("Swap colours")
+                b_dl = gr.DownloadButton("Download", value=None)
+                info = gr.Markdown()
+            with gr.Column(scale=4):
+                gallery = gr.Gallery(label="Images", columns=2, height=560, object_fit="contain", preview=False)
+        graph_img = gr.Image(label="Dependency graph (spaCy)", type="pil", interactive=False)
         graph = gr.HTML()
 
-        b_gen.click(do_generate, [text, seed, n, guidance], [gallery, info, b_dl])
-        b_cmp.click(do_compare, [text, seed, guidance], [gallery, info, b_dl])
-        b_swap.click(do_swap, [text, seed, guidance], [gallery, info, b_dl])
-        b_graph.click(do_graph, [text], [graph])
+        b_gen.click(do_generate, [text, seed, n], [gallery, info, b_dl])
+        b_cmp.click(do_compare, [text, seed], [gallery, info, b_dl])
+        b_swap.click(do_swap, [text, seed], [gallery, info, b_dl])
+        b_graph.click(do_graph, [text], [graph_img, graph])
         b_rand.click(do_random, [], [text])
-        b_clear.click(do_clear, [], [text, gallery, info, graph, b_dl])
+        b_clear.click(do_clear, [], [text, gallery, info, graph_img, graph, b_dl])
     return ui
 
 
