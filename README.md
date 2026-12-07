@@ -26,6 +26,12 @@ SynGraph parses each prompt into a typed dependency graph, encodes it with a rel
 
 ![Gallery](figures/fig_gallery.jpg)
 
+## Interactive demo
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ykakde/SynGraph/blob/main/app/SynGraph_Demo.ipynb)
+
+Try SynGraph-II in the browser: open the notebook in Colab, choose a **T4 GPU** and run all cells. It downloads the trained weights from the Release and prints a public `gradio.live` link. The interface generates images from your own caption or a CUB caption, shows the syntax graph the model receives, compares SD 1.5, LoRA and SynGraph-II with the same seed, and runs a live colour-swap test. Details in [`app/README.md`](app/README.md).
+
 ## Repository structure
 
 ```
@@ -35,6 +41,9 @@ syngraph/            model package
   diffusion.py         syntax adapter, gated decoupled cross-attention, binding loss
   train_core.py        training step and model variants
   sampling.py          deterministic 4-step sampling with paired seeds
+app/
+  app.py               Gradio demo (Generate, syntax graph, compare, swap colours, download)
+  SynGraph_Demo.ipynb  one-click Colab notebook with a public link
 colab/
   colab_run.py         GPU pipeline: prep, train, generate, features, pack
   SynGraph_Colab.ipynb notebook that runs the pipeline on a Colab T4
