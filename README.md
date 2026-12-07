@@ -34,9 +34,11 @@ Try SynGraph-II in the browser: open the notebook in Colab, choose a **T4 GPU** 
 
 ### Demo video
 
-A narrated walkthrough (9 min) of the interface: generating images, the syntax graph, comparing models and the colour-swap test.
+[![Watch the demo on YouTube](https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demo-YouTube%20%C2%B7%209%20min-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/_hhOn1tkLbs)
 
-[![SynGraph-II demo video](https://img.youtube.com/vi/_hhOn1tkLbs/hqdefault.jpg)](https://youtu.be/_hhOn1tkLbs)
+A narrated walkthrough of the interface: generating images, the syntax graph, comparing models and the colour-swap test. **Click the picture to play the video.**
+
+<a href="https://youtu.be/_hhOn1tkLbs"><img src="figures/demo_video_thumbnail.jpg" alt="Play the SynGraph-II demo video" width="720"></a>
 
 ## Repository structure
 
