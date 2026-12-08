@@ -14,7 +14,7 @@ A web interface (Gradio) for the trained SynGraph-II model. Type a caption, or p
 | **Random CUB caption** | a random caption from the 1,000 test prompts of the paper |
 | **Clear** | resets the page |
 
-Settings: seed (same seed = same image), number of images, guidance scale (1.5 in the paper). Sampling uses LCM-LoRA with 4 steps, exactly as in the paper.
+Settings: seed (same seed = same image) and number of images. Sampling uses LCM-LoRA with 4 steps and guidance 1.5, exactly as in the paper.
 
 ## Run on Google Colab (public link)
 
